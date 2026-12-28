@@ -11,6 +11,7 @@ struct SettingsScreen: View {
     @State private var cache: Int?
     @AppStorage(Appearance.key) private var appearance = 0
     @AppStorage("play.autonext") private var autoNext = false
+    @AppStorage("caption.shown") private var showsCaption = false
 
     var body: some View {
         Form {
@@ -19,6 +20,7 @@ struct SettingsScreen: View {
                     Picker("外观", selection: $appearance) { ForEach(Appearance.allCases, id: \.rawValue) { Text($0.title).tag($0.rawValue) } }
                     NavigationLink("频道") { StreamSettings().page(.grouped) }
                     Toggle("自动连播", isOn: $autoNext).tint(.green)
+                    Toggle("显示视频简介", isOn: $showsCaption).tint(.green)
                     Toggle("隐藏消息未读角标", isOn: Bindable(router).hidesBadge).tint(.green)
                 }
                 Section {
@@ -78,7 +80,7 @@ struct SettingsScreen: View {
     @ViewBuilder private var danmaku: some View {
         @Bindable var s = DanmakuSettings.shared
         Section {
-            Toggle("弹幕", isOn: $s.isOn.animation(.smooth)).tint(.green)
+            Toggle("显示弹幕", isOn: $s.isOn.animation(.smooth)).tint(.green)
             if s.isOn { DanmakuOptions() }
         }
     }

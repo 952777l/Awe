@@ -36,7 +36,8 @@ public final class DanmakuSettings {
     /// 弹幕占多少行（挤不下会按屏幕再收）
     public static let laneRange = 1...10
 
-    public var isOn: Bool { didSet { save(isOn, "danmaku") } }
+    /// 默认隐藏，在设置里打开。换了键名，老版本存的开/关不再沿用，更新后先关着
+    public var isOn: Bool { didSet { save(isOn, "danmaku.shown") } }
     /// 显示多少行弹幕
     public var lanes: Int { didSet { save(lanes, "danmaku.lanes") } }
     /// 行数越多，允许的流量越大
@@ -58,7 +59,7 @@ public final class DanmakuSettings {
 
     private init() {
         let d = UserDefaults.standard
-        isOn = d.object(forKey: "danmaku") as? Bool ?? true
+        isOn = d.object(forKey: "danmaku.shown") as? Bool ?? false
         // 新键没有就从老的 density(0/1/2) 迁过来，再没有默认 4 行
         lanes = (d.object(forKey: "danmaku.lanes") as? Int) ?? (d.object(forKey: "danmaku.density") as? Int).map { [2, 4, 6][min(max($0, 0), 2)] } ?? 4
         fontSize = d.object(forKey: "danmaku.size") as? Double ?? 17
